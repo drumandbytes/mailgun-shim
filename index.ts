@@ -190,7 +190,7 @@ async function handleSend(req: Request, env: Env, ctx: ExecutionContext, domain:
       );
     }
   });
-  // All failed = broken setup, Ghost gets a 502 and retries: no per-recipient failures to record.
+  // all failed: nothing to record per recipient, the 502 below makes Ghost retry
   if (sentCount > 0) statements.push(...failures);
   statements.push(env.DB.prepare("DELETE FROM events WHERE ts < ?").bind(now - RETENTION_SECONDS));
   statements.push(env.DB.prepare("DELETE FROM sends WHERE created < ?").bind(now - RETENTION_SECONDS));
