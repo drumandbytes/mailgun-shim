@@ -26,6 +26,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: "24"
+          package-manager-cache: false
       - run: npm ci
       - name: Use the configured D1 database
         if: vars.D1_DATABASE_ID != ''
