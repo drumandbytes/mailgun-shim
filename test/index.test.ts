@@ -58,6 +58,17 @@ async function deliver(env: never, events: CfEmailEvent[]) {
 }
 
 describe("helpers", () => {
+  it("refuses every request while SHIM_API_KEY is unset, including the literal api:undefined login", async () => {
+    const { env } = setup();
+    const noKey = { ...(env as object), SHIM_API_KEY: undefined } as never;
+    const res = await worker.fetch(
+      new Request(`${BASE}/events`, { headers: { authorization: `Basic ${btoa("api:undefined")}` } }),
+      noKey,
+      { waitUntil() {} } as unknown as ExecutionContext,
+    );
+    expect(res.status).toBe(500);
+  });
+
   it("personalizes %recipient.x% and leaves unknown variables alone", () => {
     expect(personalize("Hi %recipient.name% %recipient.x%", { name: "Ann" })).toBe("Hi Ann %recipient.x%");
   });

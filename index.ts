@@ -340,6 +340,8 @@ export default {
     const url = new URL(req.url);
     const m = url.pathname.match(/^\/v3\/([^/]+)\/([^/]+)(?:\/(.*))?$/);
     if (!m) return mg(404, "not found");
+    // Fail closed: with no key set, `api:undefined` would otherwise be a valid login.
+    if (!env.SHIM_API_KEY) return mg(500, "SHIM_API_KEY is not set");
     if (!authorized(req, env)) return mg(401, "Forbidden");
     const [, domain, resource, rest] = m;
 
