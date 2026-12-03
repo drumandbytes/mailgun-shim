@@ -1,0 +1,30 @@
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    cooldown:
+      default-days: 7
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      actions:
+        patterns: ["*"]
+
+  # wrangler peer-depends on @cloudflare/workers-types; bumped apart,
+  # `npm ci` fails with ERESOLVE.
+  - package-ecosystem: "npm"
+    cooldown:
+      default-days: 7
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      cloudflare:
+        patterns:
+          - "wrangler"
+          - "@cloudflare/*"
+      dev-dependencies:
+        dependency-type: "development"
+        exclude-patterns:
+          - "wrangler"
+          - "@cloudflare/*"

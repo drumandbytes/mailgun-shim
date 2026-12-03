@@ -1,0 +1,28 @@
+name = "mailgun-shim"
+main = "index.ts"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+# ./setup.sh <domain> <zone-id> <host> fills this in; or set it by hand. The host must not sit on a zone
+# with Bot Fight Mode on: it challenges Ghost's server.
+# routes = [{ pattern = "mail.example.com", custom_domain = true }]
+
+# Requests carry the shim API key; keep logging off.
+[observability]
+enabled = false
+
+[[send_email]]
+name = "EMAIL"
+
+# Created by setup.sh, which writes the real database_id here.
+[[d1_databases]]
+binding = "DB"
+database_name = "mailgun-shim"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+# Cloudflare Email Sending delivery events for your sending domain are published into this queue.
+[[queues.consumers]]
+queue = "email-sending-events"
+max_batch_size = 100
+max_batch_timeout = 5

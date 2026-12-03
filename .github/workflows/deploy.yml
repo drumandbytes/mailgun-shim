@@ -1,0 +1,23 @@
+name: Deploy
+
+# Manual until production is cut over from cloudflare-workers/mailgun-shim: a push-triggered deploy
+# would replace the live Worker on the first merge.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    uses: drumandbytes/reusable-actions/.github/workflows/deploy-cloudflare-worker.yml@v1
+    with:
+      runner: ubuntu-latest
+      working-directory: .
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
