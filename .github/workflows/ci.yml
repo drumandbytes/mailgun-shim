@@ -17,6 +17,7 @@ jobs:
   ci:
     uses: drumandbytes/reusable-actions/.github/workflows/node-ci.yml@v1
     with:
+      node-version: "26"
       runner: ubuntu-latest
       run-lint: false
       packages: '[{"directory": ".", "command": "npm run typecheck && npm test"}]'
