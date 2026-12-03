@@ -190,7 +190,7 @@ async function handleSend(req: Request, env: Env, ctx: ExecutionContext, domain:
       );
     }
   });
-  // All failed = broken setup, Ghost gets a 502 and retries: no per-recipient failures to record.
+  // all failed: nothing to record per recipient, the 502 below makes Ghost retry
   if (sentCount > 0) statements.push(...failures);
   statements.push(env.DB.prepare("DELETE FROM events WHERE ts < ?").bind(now - RETENTION_SECONDS));
   statements.push(env.DB.prepare("DELETE FROM sends WHERE created < ?").bind(now - RETENTION_SECONDS));
@@ -340,6 +340,8 @@ export default {
     const url = new URL(req.url);
     const m = url.pathname.match(/^\/v3\/([^/]+)\/([^/]+)(?:\/(.*))?$/);
     if (!m) return mg(404, "not found");
+    // Fail closed: with no key set, `api:undefined` would otherwise be a valid login.
+    if (!env.SHIM_API_KEY) return mg(500, "SHIM_API_KEY is not set");
     if (!authorized(req, env)) return mg(401, "Forbidden");
     const [, domain, resource, rest] = m;
 

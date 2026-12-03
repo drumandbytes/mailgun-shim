@@ -49,6 +49,15 @@ bulkEmail__batchSize=50
 Check it end to end with `SHIM_API_KEY=... ./smoke.sh you@example.net https://mail.example.com example.com`: it sends one message
 and polls its delivery event.
 
+## Troubleshooting
+
+- `401` from the shim: Ghost's `apiKey` does not match `SHIM_API_KEY`. Reset it with `npx wrangler secret put SHIM_API_KEY` and update Ghost.
+- `500 SHIM_API_KEY is not set`: the secret is missing on the Worker. The shim refuses every request until it is set.
+- Ghost shows every send as failed: the `from` domain is not onboarded to Email Sending (`npx wrangler email sending list`).
+- No delivered or bounced stats: the queue is not subscribed to the domain's delivery events (rerun the subscription step in `setup.sh`), or the events are older than 7 days.
+- Newsletters stall at large lists: batch size above 50, or your Email Sending daily quota is used up.
+- Anything else: `npx wrangler tail` while you send.
+
 ## Develop
 
 ```sh
