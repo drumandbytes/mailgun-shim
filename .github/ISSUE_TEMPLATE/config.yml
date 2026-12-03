@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question or setup help
+    url: https://github.com/drumandbytes/mailgun-shim/discussions
+    about: Ask in Discussions. Issues are for bugs and concrete feature requests.
+  - name: Report a vulnerability
+    url: https://github.com/drumandbytes/mailgun-shim/security/advisories/new
+    about: Private report. Please don't file security problems as public issues.
